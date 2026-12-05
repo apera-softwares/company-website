@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useHistory, useLocation } from "react-router-dom";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
 const NAV_LINKS = [
@@ -13,6 +13,8 @@ const NAV_LINKS = [
 const HomeHeader = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const history = useHistory();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,17 +26,32 @@ const HomeHeader = () => {
   }, []);
 
   const handleNavClick = (e, href) => {
-    if (href.startsWith("#")) {
-      e.preventDefault();
-      setMenuOpen(false);
-      if (href === "#top") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
+    if (!href.startsWith("#")) return;
+    e.preventDefault();
+    setMenuOpen(false);
+
+    const isHome = location.pathname === "/" || location.pathname === "";
+    if (!isHome) {
+      history.push("/");
+      if (href !== "#top") {
+        setTimeout(() => {
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 120);
       }
-      const target = document.querySelector(href);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      return;
+    }
+
+    if (href === "#top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -44,14 +61,21 @@ const HomeHeader = () => {
       data-hero-nav
     >
       <div className="ap-header-inner">
-        <Link to="/" className="ap-header-logo" aria-label="Aperra Solutions Home">
+        <Link
+          to="/"
+          className="ap-header-logo"
+          aria-label="Aperra Solutions Home"
+        >
           <img
             src="/assets/images/logo/logo-light.png"
             alt="Aperra Solutions"
           />
         </Link>
 
-        <nav className="ap-header-nav d-none d-lg-flex" aria-label="Primary Navigation">
+        <nav
+          className="ap-header-nav d-none d-lg-flex"
+          aria-label="Primary Navigation"
+        >
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}

@@ -294,23 +294,55 @@ const AperraWebsite = () => {
         }
       );
 
-      // CTA card reveal
-      gsap.fromTo(
-        ".ap-cta-box",
-        { y: 30, opacity: 0, scale: 0.98 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".ap-cta-box",
-            start: "top 94%",
-            once: true,
+      // CTA scroll-driven width expansion (5-col centered -> full width) + word opacity reveal
+      const isCompact = window.innerWidth < 768;
+      gsap.set(".ap-cta-box", {
+        width: isCompact ? "82%" : "41.6667%",
+        marginLeft: "auto",
+        marginRight: "auto",
+      });
+      gsap.set(".ap-cta-bg", { scale: 1.14 });
+      gsap.set("[data-cta-word]", { opacity: 0, y: 24 });
+
+      const ctaTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".ap-cta-section",
+          start: "top 92%",
+          end: "bottom 90%",
+          scrub: 0.75,
+        },
+      });
+
+      ctaTl
+        .to(
+          ".ap-cta-box",
+          {
+            width: "100%",
+            duration: 0.65,
+            ease: "power2.out",
           },
-        }
-      );
+          0
+        )
+        .to(
+          ".ap-cta-bg",
+          {
+            scale: 1,
+            duration: 0.75,
+            ease: "power2.out",
+          },
+          0
+        )
+        .to(
+          "[data-cta-word]",
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: "power2.out",
+          },
+          0.28
+        );
     }, rootRef);
 
     const handleRefresh = () => ScrollTrigger.refresh();
@@ -588,16 +620,24 @@ const AperraWebsite = () => {
               />
               <div className="ap-cta-glow" aria-hidden="true" />
               <div className="ap-cta-content">
-                <span className="ap-eyebrow ap-eyebrow--light">
+                <span
+                  className="ap-eyebrow ap-eyebrow--light"
+                  data-cta-word
+                >
                   READY TO LAUNCH
                 </span>
-                <h2>Let&apos;s Build Something Extraordinary Together</h2>
-                <p>
+                <h2 data-cta-word>
+                  Let&apos;s Build Something Extraordinary Together
+                </h2>
+                <p data-cta-word>
                   Have a web platform, mobile app, or digital growth initiative
                   in mind? Tell us what you&apos;re building.
                 </p>
-                <div className="ap-cta-actions">
-                  <Link to="/contact" className="ap-btn-primary ap-btn-primary--lg">
+                <div className="ap-cta-actions" data-cta-word>
+                  <Link
+                    to="/contact"
+                    className="ap-btn-primary ap-btn-primary--lg"
+                  >
                     <span>Start a Conversation</span>
                     <FiArrowUpRight />
                   </Link>
