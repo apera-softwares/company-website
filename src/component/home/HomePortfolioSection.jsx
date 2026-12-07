@@ -51,9 +51,9 @@ const HomePortfolioSection = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, [activeTab]);
 
-  // Downward ScrollTrigger batch reveals + subtle background parallax
+  // Two-column ScrollTrigger batch reveals + subtle background parallax
   useEffect(() => {
-    if (!gridRef.current) return;
+    if (!gridRef.current) return undefined;
 
     const prefersReducedMotion =
       typeof window !== "undefined" &&
@@ -61,7 +61,7 @@ const HomePortfolioSection = () => {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray(".ap-project-card");
+      const cards = gsap.utils.toArray(".ap-adv-card");
       if (!cards.length) return;
 
       if (prefersReducedMotion) {
@@ -72,30 +72,29 @@ const HomePortfolioSection = () => {
       if (hasInteractedRef.current) {
         gsap.fromTo(
           cards,
-          { y: 30, opacity: 0, scale: 0.97 },
+          { y: 28, opacity: 0, scale: 0.97 },
           {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.7,
-            stagger: 0.09,
+            duration: 0.72,
+            stagger: 0.08,
             ease: "power3.out",
             overwrite: true,
           }
         );
-        ScrollTrigger.refresh();
       } else {
-        gsap.set(cards, { y: 40, opacity: 0, scale: 0.97 });
+        gsap.set(cards, { y: 38, opacity: 0, scale: 0.97 });
 
         ScrollTrigger.batch(cards, {
-          start: "top 93%",
+          start: "top 92%",
           once: true,
           onEnter: (batch) => {
             gsap.to(batch, {
               y: 0,
               opacity: 1,
               scale: 1,
-              duration: 0.86,
+              duration: 0.85,
               stagger: 0.14,
               ease: "power3.out",
               overwrite: true,
@@ -126,7 +125,15 @@ const HomePortfolioSection = () => {
       }
     }, gridRef);
 
-    return () => ctx.revert();
+    const refreshId = setTimeout(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    }, 60);
+
+    return () => {
+      clearTimeout(refreshId);
+      ctx.revert();
+    };
   }, [activeTab]);
 
   const handleTabClick = (tab) => {
@@ -141,63 +148,59 @@ const HomePortfolioSection = () => {
       id="portfolio"
     >
       <div className="container-fluid ap-portfolio-wide-container">
-        <div className="container">
-          <div className="ap-section-head ap-section-head--split" data-reveal>
-            <div className="ap-portfolio-head-copy">
-              <span className="ap-eyebrow">
-                <FiGrid className="mr-2" />
-                SELECTED WORK
-              </span>
-              <h2 className="ap-section-title">
-                Products Engineered for Real Impact
-              </h2>
-              <p className="ap-section-lead">
-                Hover over any showcase card to preview the project details, or
-                open the full case study.
-              </p>
+        <div className="ap-section-head ap-section-head--split" data-reveal>
+          <div className="ap-portfolio-head-copy">
+            <span className="ap-eyebrow">
+              <FiGrid className="mr-2" />
+              SELECTED WORK
+            </span>
+            <h2 className="ap-section-title">
+              Products Engineered for Real Impact
+            </h2>
+            <p className="ap-section-lead">
+              Explore our web platforms and mobile applications—hover any card
+              to preview deliverables or open the full case study.
+            </p>
+          </div>
+
+          <div className="ap-portfolio-controls">
+            <div className="ap-portfolio-count">
+              <strong>{String(visibleProjects.length).padStart(2, "0")}</strong>
+              <span>Case Studies</span>
             </div>
 
-            <div className="ap-portfolio-controls">
-              <div className="ap-portfolio-count">
-                <strong>
-                  {String(visibleProjects.length).padStart(2, "0")}
-                </strong>
-                <span>Projects</span>
-              </div>
-
-              <div
-                className="ap-filter-pills"
-                role="tablist"
-                aria-label="Project Categories"
-              >
-                <span
-                  ref={indicatorRef}
-                  className="ap-filter-indicator"
-                  aria-hidden="true"
-                />
-                {FILTER_TABS.map((tab) => (
-                  <button
-                    key={tab}
-                    ref={(el) => {
-                      tabRefs.current[tab] = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === tab}
-                    className={`ap-filter-btn ${
-                      activeTab === tab ? "is-active" : ""
-                    }`}
-                    onClick={() => handleTabClick(tab)}
-                  >
-                    {tab === "All" ? "All Work" : `${tab} Apps`}
-                  </button>
-                ))}
-              </div>
+            <div
+              className="ap-filter-pills"
+              role="tablist"
+              aria-label="Project Categories"
+            >
+              <span
+                ref={indicatorRef}
+                className="ap-filter-indicator"
+                aria-hidden="true"
+              />
+              {FILTER_TABS.map((tab) => (
+                <button
+                  key={tab}
+                  ref={(el) => {
+                    tabRefs.current[tab] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab}
+                  className={`ap-filter-btn ${
+                    activeTab === tab ? "is-active" : ""
+                  }`}
+                  onClick={() => handleTabClick(tab)}
+                >
+                  {tab === "All" ? "All Work" : `${tab} Apps`}
+                </button>
+              ))}
             </div>
           </div>
         </div>
 
-        <div ref={gridRef} className="ap-half-grid">
+        <div ref={gridRef} className="ap-two-col-grid">
           {visibleProjects.map((project, index) => {
             const isPortraitAsset = project.image.includes("report-one-mobile");
             const cleanTitle = project.title.trim();
@@ -206,9 +209,10 @@ const HomePortfolioSection = () => {
               <Link
                 key={`${activeTab}-${project.url}`}
                 to={project.url}
-                className="ap-project-card"
+                className="ap-project-card ap-adv-card"
                 aria-label={`${cleanTitle} — ${project.categoryLabel}`}
               >
+                {/* Background visual & atmospheric overlays */}
                 <div
                   className={`ap-project-bg ${
                     isPortraitAsset ? "ap-project-bg--portrait" : ""
@@ -218,7 +222,15 @@ const HomePortfolioSection = () => {
                   }}
                 />
                 <div className="ap-project-scrim" />
+                <div className="ap-card-sheen" aria-hidden="true" />
 
+                {/* Architectural Corner Brackets */}
+                <span className="ap-card-corner ap-card-corner--tl" aria-hidden="true" />
+                <span className="ap-card-corner ap-card-corner--tr" aria-hidden="true" />
+                <span className="ap-card-corner ap-card-corner--bl" aria-hidden="true" />
+                <span className="ap-card-corner ap-card-corner--br" aria-hidden="true" />
+
+                {/* Top Metadata Bar */}
                 <div className="ap-project-top">
                   <div className="ap-project-badges">
                     <span className="ap-project-index">
@@ -236,7 +248,8 @@ const HomePortfolioSection = () => {
                   </span>
                 </div>
 
-                <div className="ap-project-dock">
+                {/* Bottom Frosted Glass Dock with Hover Details */}
+                <div className="ap-project-dock ap-adv-dock">
                   <div className="ap-project-dock-head">
                     <div className="ap-project-meta">
                       <h3 className="ap-project-title">{cleanTitle}</h3>
@@ -263,7 +276,7 @@ const HomePortfolioSection = () => {
                           ))}
                         </div>
                         <span className="ap-project-cta-text">
-                          <span>View Case Study</span>
+                          <span>Explore Case Study</span>
                           <FiArrowRight />
                         </span>
                       </div>

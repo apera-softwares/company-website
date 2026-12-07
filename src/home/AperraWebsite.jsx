@@ -301,7 +301,7 @@ const AperraWebsite = () => {
         marginLeft: "auto",
         marginRight: "auto",
       });
-      gsap.set(".ap-cta-bg", { scale: 1.14 });
+      gsap.set(".ap-cta-bg", { scale: 1.2 });
       gsap.set("[data-cta-word]", { opacity: 0, y: 24 });
 
       const ctaTl = gsap.timeline({
@@ -326,7 +326,7 @@ const AperraWebsite = () => {
         .to(
           ".ap-cta-bg",
           {
-            scale: 1,
+            scale: 1.04,
             duration: 0.75,
             ease: "power2.out",
           },
@@ -609,7 +609,7 @@ const AperraWebsite = () => {
 
         {/* Premium Call To Action */}
         <section className="ap-cta-section">
-          <div className="container">
+          <div className="container-fluid ap-cta-outer">
             <div className="ap-cta-box">
               <div
                 className="ap-cta-bg"
