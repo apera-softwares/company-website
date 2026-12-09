@@ -20,15 +20,115 @@ const TECH = {
 };
 
 export const PROJECT_DETAILS = {
+  oasisThemesWeb: {
+    url: "/details/oasis-themes",
+    pageTitle: "Oasis Themes",
+    title: "Oasis Themes — Modern Template Marketplace",
+    subtitle:
+      "Curated theme platform offering multiple modern, production-ready templates for $5 each.",
+    projectType: "Web Application",
+    layout: "web",
+    client: "Oasis Themes",
+    heroImage: "/assets/images/portfolio/oasis-themes/oasis-themes-hero.jpg",
+    description:
+      "Oasis Themes is a modern theme marketplace where creators, startups, and developers can discover and purchase multiple handcrafted website templates for just $5 each. Built for speed and visual polish, the platform showcases interactive live demos, instant downloads, and clean React & TypeScript architectures.",
+    highlights: [
+      "Multiple Modern Themes at $5 Each",
+      "Interactive Live Demo Previews",
+      "Production-Ready React & TypeScript Templates",
+      "Seamless Browse, Cart & Checkout Experience",
+    ],
+    links: [
+      {
+        label: "Visit Website",
+        url: "https://www.oasisthemes.com/",
+        kind: "web",
+      },
+    ],
+    techStack: [TECH.nextjs, TECH.typescript, TECH.nodejs, TECH.postgres],
+    screenshots: [
+      {
+        label: "Oasis Themes Showcase",
+        imgSrc: "/assets/images/portfolio/oasis-themes/oasis-themes-hero.jpg",
+      },
+    ],
+  },
+
+  yojakWeb: {
+    url: "/details/yojak-web",
+    pageTitle: "Yojak — Project Management",
+    title: "Yojak — Project Management & Team Workspace",
+    subtitle:
+      "All-in-one project management tool built for small and mid-sized businesses.",
+    projectType: "Web Application",
+    layout: "web",
+    client: "Yojak",
+    heroImage: "/assets/images/portfolio/yojak/yojak-hero.jpg",
+    description:
+      "Yojak is a unified project management and team collaboration tool designed specifically for small and mid-sized businesses. It brings projects, tasks, collaborative voice docs, calendars, and live progress reports into a single fast workspace so teams stay aligned without juggling multiple tools.",
+    highlights: [
+      "Built for Small & Mid-Sized Businesses",
+      "Real-Time Task & Project Tracking",
+      "Collaborative Voice Docs & Live Reports",
+      "Unified All-in-One Team Workspace",
+    ],
+    links: [
+      {
+        label: "Visit Website",
+        url: "https://yojak.app/",
+        kind: "web",
+      },
+    ],
+    techStack: [TECH.nextjs, TECH.nestjs, TECH.postgres, TECH.typescript],
+    screenshots: [
+      {
+        label: "Yojak Workspace Hero",
+        imgSrc: "/assets/images/portfolio/yojak/yojak-hero.jpg",
+      },
+    ],
+  },
+
+  saarthiApp: {
+    url: "/details/saarthi-app",
+    pageTitle: "Saarthi App",
+    title: "Saarthi — 1-on-1 Voice Call & Messaging App",
+    subtitle:
+      "Currently in development: private one-on-one voice calling and messaging app to connect with verified experts.",
+    projectType: "App Development (In Development)",
+    layout: "mobile",
+    client: "Saarthi",
+    heroImage: "/assets/images/portfolio/saarthi-app/saarthi-features.jpg",
+    description:
+      "Saarthi is an upcoming mobile application currently in active development. Designed as a safe, private, and supportive space, it enables users to find and connect with verified experts, listeners, and counselors through seamless one-on-one voice calls and real-time messaging.",
+    highlights: [
+      "1-on-1 Private Voice Calling with Experts",
+      "Real-Time Encrypted Messaging & Chat",
+      "Verified Expert & Listener Discovery",
+      "Currently in Active Development",
+    ],
+    links: [],
+    techStack: [TECH.reactNative, TECH.nodejs, TECH.nestjs, TECH.postgres],
+    screenshots: [
+      {
+        label: "Saarthi Core Experience",
+        imgSrc: "/assets/images/portfolio/saarthi-app/saarthi-features.jpg",
+      },
+      {
+        label: "Saarthi Welcome Screen",
+        imgSrc: "/assets/images/portfolio/saarthi-app/saarthi-splash.jpg",
+      },
+    ],
+  },
+
   uzerKhanWeb: {
     url: "/details/uzerkhan-web",
     pageTitle: "Uzer Khan Portfolio",
-    title: "Uzer Khan Portfolio Web Application",
+    title: "Uzer Khan Filmmaker Portfolio Web Application",
     subtitle: "Custom filmmaking portfolio web experience crafted for Uzer Khan.",
     projectType: "Web Application",
     layout: "web",
     client: "Uzer Khan",
-    heroImage: "/assets/images/portfolio/uzerkhan/uzerkhan-portfolio.png",
+    heroImage: "/assets/images/portfolio/uzerkhan/uzerkhan-hero-stage.jpg",
     description:
       "The Uzer Khan Portfolio Web Application is a visually captivating and highly responsive platform built for creative filmmaker Uzer Khan. Designed to showcase diverse visual storytelling across commercials, music videos, sports, automobiles, lifestyle, humour, social films, and behind-the-scenes work, the platform pairs category-based filtering with smooth transitions and fast cross-device performance.",
     highlights: [
@@ -40,27 +140,27 @@ export const PROJECT_DETAILS = {
     links: [
       {
         label: "Visit Website",
-        url: "http://209.182.232.11:3211/",
+        url: "https://uzerkhan.com/",
         kind: "web",
       },
     ],
     techStack: [TECH.nextjs, TECH.nestjs, TECH.postgres, TECH.typescript],
     screenshots: [
       {
+        label: "Stage Hero Showcase",
+        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-hero-stage.jpg",
+      },
+      {
+        label: "Sunset Reel Hero",
+        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-hero-sunset.jpg",
+      },
+      {
+        label: "Minimal Dark Title",
+        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-hero-dark.png",
+      },
+      {
         label: "Portfolio Showcase",
         imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-portfolio.png",
-      },
-      {
-        label: "Home Experience",
-        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-home.png",
-      },
-      {
-        label: "About Filmmaker",
-        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-about.png",
-      },
-      {
-        label: "Contact & Inquiries",
-        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-contact.png",
       },
     ],
   },
@@ -73,7 +173,8 @@ export const PROJECT_DETAILS = {
     projectType: "Web Application",
     layout: "web",
     client: "EAuctionsHub",
-    heroImage: "/assets/images/portfolio/eauctionshub-web/eauctionshub-home-1.png",
+    heroImage:
+      "/assets/images/portfolio/eauctionshub-web/eauctionshub-home-updated.jpg",
     description:
       "EAuctionsHub helps buyers and investors discover verified bank auctions for flats, houses, machinery, offices, shops, and bungalows. It features multi-criteria search filters across city, asset type, bank, and budget range, paired with a tiered membership model that unlocks full auction dossiers for subscribed members while keeping public previews engaging.",
     highlights: [
@@ -99,7 +200,8 @@ export const PROJECT_DETAILS = {
     screenshots: [
       {
         label: "EAuctionsHub Home & Search",
-        imgSrc: "/assets/images/portfolio/eauctionshub-web/eauctionshub-home-1.png",
+        imgSrc:
+          "/assets/images/portfolio/eauctionshub-web/eauctionshub-home-updated.jpg",
       },
       {
         label: "Featured Listings View",
@@ -131,7 +233,7 @@ export const PROJECT_DETAILS = {
     layout: "mobile",
     client: "EAuctionsHub",
     heroImage:
-      "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-desktop-size.png",
+      "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-home.webp",
     description:
       "The EAuctionsHub mobile application brings the complete bank auction marketplace to iOS and Android devices. Users can filter verified listings by city, bank, asset category, and budget range, while premium subscribers unlock complete auction documents and details directly inside the app.",
     highlights: [
@@ -162,23 +264,23 @@ export const PROJECT_DETAILS = {
     screenshots: [
       {
         label: "Auction Home Feed",
-        imgSrc: "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-1.png",
+        imgSrc:
+          "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-home.webp",
       },
       {
-        label: "Search & Filter Controls",
-        imgSrc: "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-2.png",
+        label: "Search & Advanced Filters",
+        imgSrc:
+          "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-search.webp",
       },
       {
         label: "Verified Asset Listings",
-        imgSrc: "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-3.png",
+        imgSrc:
+          "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-listings.webp",
       },
       {
         label: "Auction Property Details",
-        imgSrc: "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-4.png",
-      },
-      {
-        label: "Membership & Saved Views",
-        imgSrc: "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-5.png",
+        imgSrc:
+          "/assets/images/portfolio/eauctionshub-app/eauctionshub-app-details.webp",
       },
     ],
   },
