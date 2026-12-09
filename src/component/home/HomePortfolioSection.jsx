@@ -202,8 +202,8 @@ const HomePortfolioSection = () => {
 
         <div ref={gridRef} className="ap-two-col-grid">
           {visibleProjects.map((project, index) => {
-            const isPortraitAsset = project.image.includes("report-one-mobile");
             const cleanTitle = project.title.trim();
+            const frameType = project.frameType || "web";
 
             return (
               <Link
@@ -212,11 +212,9 @@ const HomePortfolioSection = () => {
                 className="ap-project-card ap-adv-card"
                 aria-label={`${cleanTitle} — ${project.categoryLabel}`}
               >
-                {/* Background visual & atmospheric overlays */}
+                {/* Softly blurred ambient backdrop derived from project visual */}
                 <div
-                  className={`ap-project-bg ${
-                    isPortraitAsset ? "ap-project-bg--portrait" : ""
-                  }`}
+                  className="ap-project-bg"
                   style={{
                     backgroundImage: `url("${encodeURI(project.image)}")`,
                   }}
@@ -242,10 +240,87 @@ const HomePortfolioSection = () => {
                       </span>
                     )}
                   </div>
-                  <span className="ap-project-pill">
+                  <span
+                    className={`ap-project-pill ${
+                      project.status ? "is-dev" : ""
+                    }`}
+                  >
                     <span className="ap-project-pill-dot" />
                     {project.categoryLabel}
                   </span>
+                </div>
+
+                {/* Curated Visual Mockup Stage */}
+                <div className="ap-project-stage">
+                  {frameType === "mobile-portrait" ||
+                  frameType === "portrait-posters" ? (
+                    <div
+                      className={`ap-stage-phones ${
+                        project.secondaryImage ? "is-dual" : "is-single"
+                      } ${
+                        frameType === "portrait-posters" ? "is-poster" : ""
+                      }`}
+                    >
+                      {project.secondaryImage && (
+                        <div className="ap-stage-phone ap-stage-phone--secondary">
+                          {frameType !== "portrait-posters" && (
+                            <span
+                              className="ap-stage-phone-notch"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <img
+                            src={encodeURI(project.secondaryImage)}
+                            alt={`${cleanTitle} screen preview`}
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
+                      <div className="ap-stage-phone ap-stage-phone--primary">
+                        {frameType !== "portrait-posters" && (
+                          <span
+                            className="ap-stage-phone-notch"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <img
+                          src={encodeURI(project.image)}
+                          alt={cleanTitle}
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+                  ) : frameType === "app-showcase" ? (
+                    <div className="ap-stage-showcase">
+                      <img
+                        src={encodeURI(project.image)}
+                        alt={cleanTitle}
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : (
+                    <div className="ap-stage-browser">
+                      <div className="ap-stage-browser-bar" aria-hidden="true">
+                        <div className="ap-stage-browser-dots">
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+                        {project.domain && (
+                          <span className="ap-stage-browser-url">
+                            {project.domain}
+                          </span>
+                        )}
+                      </div>
+                      <div className="ap-stage-browser-viewport">
+                        <img
+                          src={encodeURI(project.image)}
+                          alt={cleanTitle}
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Bottom Frosted Glass Dock with Hover Details */}

@@ -19,6 +19,9 @@ import EAuctionsHubWeb from "./elements/project-details/EAuctionsHubWeb";
 import EAuctionsHubApp from "./elements/project-details/EAuctionsHubApp";
 import RojgarManpowerApp from "./elements/project-details/RojgarManpowerApp";
 import RojgarManpowerHiringApp from "./elements/project-details/RojgarManpowerHiringApp";
+import OasisThemesWeb from "./elements/project-details/OasisThemesWeb";
+import YojakWeb from "./elements/project-details/YojakWeb";
+import SaarthiApp from "./elements/project-details/SaarthiApp";
 
 import { BrowserRouter, Switch, Route } from "react-router-dom";
 import * as serviceWorker from "./serviceWorker";
@@ -76,6 +79,21 @@ class Root extends Component {
               exact
               path={`${process.env.PUBLIC_URL}/details/pitchlane-web`}
               component={PitchlaneWeb}
+            />
+            <Route
+              exact
+              path={`${process.env.PUBLIC_URL}/details/oasis-themes`}
+              component={OasisThemesWeb}
+            />
+            <Route
+              exact
+              path={`${process.env.PUBLIC_URL}/details/yojak-web`}
+              component={YojakWeb}
+            />
+            <Route
+              exact
+              path={`${process.env.PUBLIC_URL}/details/saarthi-app`}
+              component={SaarthiApp}
             />
             <Route
               exact
