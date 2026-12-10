@@ -55,7 +55,7 @@ const SERVICES = [
 ];
 
 const STATS = [
-  { value: 10, suffix: "+", label: "Shipped Digital Products" },
+  { value: 15, suffix: "+", label: "Shipped Digital Products" },
   { value: 3, suffix: "", label: "Core Specialized Practices" },
   { value: 100, suffix: "%", label: "Custom-Crafted Architecture" },
   { value: 24, suffix: "/7", label: "Dedicated Engineering Support" },

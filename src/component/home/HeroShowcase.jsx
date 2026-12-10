@@ -40,7 +40,7 @@ const HERO_PILLARS = [
 ];
 
 const HERO_HIGHLIGHTS = [
-  { value: "10+", label: "Products Shipped" },
+  { value: "15+", label: "Products Shipped" },
   { value: "99.9%", label: "Cloud Uptime" },
   { value: "360°", label: "Design to Growth" },
 ];

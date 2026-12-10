@@ -22,6 +22,10 @@ import RojgarManpowerHiringApp from "./elements/project-details/RojgarManpowerHi
 import OasisThemesWeb from "./elements/project-details/OasisThemesWeb";
 import YojakWeb from "./elements/project-details/YojakWeb";
 import SaarthiApp from "./elements/project-details/SaarthiApp";
+import HoneybeeHarryWeb from "./elements/project-details/HoneybeeHarryWeb";
+import GkcKlinicaWeb from "./elements/project-details/GkcKlinicaWeb";
+import WoogyyApp from "./elements/project-details/WoogyyApp";
+import CoitDentalWeb from "./elements/project-details/CoitDentalWeb";
 
 import { BrowserRouter, Switch, Route } from "react-router-dom";
 import * as serviceWorker from "./serviceWorker";
@@ -94,6 +98,26 @@ class Root extends Component {
               exact
               path={`${process.env.PUBLIC_URL}/details/saarthi-app`}
               component={SaarthiApp}
+            />
+            <Route
+              exact
+              path={`${process.env.PUBLIC_URL}/details/honeybee-harry`}
+              component={HoneybeeHarryWeb}
+            />
+            <Route
+              exact
+              path={`${process.env.PUBLIC_URL}/details/gkc-klinica`}
+              component={GkcKlinicaWeb}
+            />
+            <Route
+              exact
+              path={`${process.env.PUBLIC_URL}/details/woogyy-app`}
+              component={WoogyyApp}
+            />
+            <Route
+              exact
+              path={`${process.env.PUBLIC_URL}/details/coit-dental`}
+              component={CoitDentalWeb}
             />
             <Route
               exact
