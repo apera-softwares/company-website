@@ -20,6 +20,207 @@ const TECH = {
 };
 
 export const PROJECT_DETAILS = {
+  coitDentalWeb: {
+    url: "/details/coit-dental",
+    pageTitle: "Coit Dental — Family Dentistry & Orthodontics",
+    title: "Coit Dental — Family Dentistry & Orthodontics",
+    subtitle:
+      "Quality dental care, delivered with kindness — from Dr. Shalini Thasma, DDS, with 15+ years of experience.",
+    projectType: "Web Application",
+    layout: "web",
+    client: "Coit Dental",
+    heroImage: "/assets/images/portfolio/coit-dental/coit-dental-hero.jpg",
+    description:
+      "Quality dental care, delivered with kindness — from Dr. Shalini Thasma, DDS, a skilled and compassionate dentist with 15+ years of experience. Built for Coit Dental in Frisco, TX, the platform makes it effortless for patients to explore treatments like Invisalign clear aligners, review treatment processes, and book appointments online.",
+    highlights: [
+      "Online Appointment & Consultation Booking",
+      "Comprehensive Treatment & Invisalign Guides",
+      "Patient-First Experience & Insurance Info",
+      "Fast, Accessible Responsive Web Architecture",
+    ],
+    links: [
+      {
+        label: "Visit Website",
+        url: "https://coitdental.com/",
+        kind: "web",
+      },
+    ],
+    techStack: [TECH.nextjs, TECH.typescript, TECH.nodejs],
+    screenshots: [
+      {
+        label: "Coit Dental Home",
+        imgSrc: "/assets/images/portfolio/coit-dental/coit-dental-hero.jpg",
+      },
+      {
+        label: "Invisalign Clear Aligners",
+        imgSrc:
+          "/assets/images/portfolio/coit-dental/coit-dental-invisalign.jpg",
+      },
+      {
+        label: "Treatment Process Guide",
+        imgSrc: "/assets/images/portfolio/coit-dental/coit-dental-process.jpg",
+      },
+    ],
+  },
+
+  woogyyApp: {
+    url: "/details/woogyy-app",
+    pageTitle: "Woogyy App — Fitness & Dance Training",
+    title: "Woogyy App (Android & iOS)",
+    subtitle:
+      "Guided workout videos, dance practice sessions, and easy-to-follow home training content.",
+    projectType: "Mobile Application (Android & iOS)",
+    layout: "mobile",
+    client: "Woogyy",
+    heroImage: "/assets/images/portfolio/woogyy-app/woogyy-poster-main.webp",
+    description:
+      "Woogyy is a fitness and dance training app that provides guided workout videos, dance practice sessions, and easy-to-follow training content. The app helps users stay active with simple routines, home workouts, and beginner-friendly movement sessions. Users can explore different fitness and dance categories, watch videos, and practice at their own pace—with no special equipment required.",
+    highlights: [
+      "Guided Fitness Workouts & Dance Practice Sessions",
+      "Explore Fitness, Dance & Choreographer Categories",
+      "Beginner-Friendly Home Routines — No Equipment Needed",
+      "Cross-Platform iOS & Android Mobile Experience",
+    ],
+    links: [
+      {
+        label: "Google Play (Android)",
+        url: "https://play.google.com/store/apps/details?id=com.woogyy",
+        kind: "app",
+      },
+      {
+        label: "Apple App Store (iOS)",
+        url: "https://apps.apple.com/in/app/woogyy/id6751549568",
+        kind: "app",
+      },
+    ],
+    techStack: [
+      TECH.reactNative,
+      TECH.nodejs,
+      TECH.nestjs,
+      TECH.postgres,
+      TECH.typescript,
+    ],
+    screenshots: [
+      {
+        label: "Woogyy App Showcase",
+        imgSrc: "/assets/images/portfolio/woogyy-app/woogyy-poster-main.webp",
+      },
+      {
+        label: "FitFlix Guided Workouts",
+        imgSrc: "/assets/images/portfolio/woogyy-app/woogyy-fitflix.webp",
+      },
+      {
+        label: "Dance Mentor Categories",
+        imgSrc: "/assets/images/portfolio/woogyy-app/woogyy-dance-mentor.webp",
+      },
+      {
+        label: "Home & Top Trainers",
+        imgSrc: "/assets/images/portfolio/woogyy-app/woogyy-home.webp",
+      },
+      {
+        label: "Trainer Profiles & Packages",
+        imgSrc:
+          "/assets/images/portfolio/woogyy-app/woogyy-trainer-profile.webp",
+      },
+      {
+        label: "Session Bookings",
+        imgSrc: "/assets/images/portfolio/woogyy-app/woogyy-bookings.webp",
+      },
+      {
+        label: "Explore Choreography",
+        imgSrc: "/assets/images/portfolio/woogyy-app/woogyy-explore.webp",
+      },
+    ],
+  },
+
+  honeybeeHarryWeb: {
+    url: "/details/honeybee-harry",
+    pageTitle: "Honeybee Harry — Referral Marketing Club",
+    title: "Honeybee Harry — Multi-Level Referral Network",
+    subtitle:
+      "Referral business marketing platform with 12-line automated commission splits.",
+    projectType: "Web Application",
+    layout: "web",
+    client: "Honeybee Harry",
+    heroImage: "/assets/images/portfolio/honeybee-harry/honeybee-hero.jpg",
+    description:
+      "A-Team providers upload pitches. Bee Team referrers close deals. Commissions split across 12 lines — direct referrer, upline managers, club admin, and a lifetime 1% to your original sponsor. Built as a transparent, auditable referral business marketing platform.",
+    highlights: [
+      "A-Team Provider Pitches & Bee Team Referrers",
+      "Automated 12-Line Commission Payout Splits",
+      "Lifetime 1% Original Sponsor Reward",
+      "Full Audit Trail & Real-Time Deal Tracking",
+    ],
+    links: [
+      {
+        label: "Visit Website",
+        url: "https://honeybeeharry.com/",
+        kind: "web",
+      },
+    ],
+    techStack: [TECH.nextjs, TECH.nestjs, TECH.postgres, TECH.typescript],
+    screenshots: [
+      {
+        label: "The Bee Club Hero",
+        imgSrc: "/assets/images/portfolio/honeybee-harry/honeybee-hero.jpg",
+      },
+      {
+        label: "A-Team Providers Showcase",
+        imgSrc: "/assets/images/portfolio/honeybee-harry/honeybee-ateam.jpg",
+      },
+      {
+        label: "12-Line Payout Breakdown",
+        imgSrc: "/assets/images/portfolio/honeybee-harry/honeybee-payouts.png",
+      },
+      {
+        label: "The Bee Club Overview",
+        imgSrc: "/assets/images/portfolio/honeybee-harry/honeybee-intro.png",
+      },
+    ],
+  },
+
+  gkcKlinicaWeb: {
+    url: "/details/gkc-klinica",
+    pageTitle: "GKC Klinica — Healthcare & Diagnostics",
+    title: "GKC Klinica — Doctor Consultation & Lab Booking",
+    subtitle:
+      "Instantly consult the best doctors for your concern. Personalized care. Proven excellence.",
+    projectType: "Web Application",
+    layout: "web",
+    client: "GKC Klinica",
+    heroImage: "/assets/images/portfolio/gkc-klinica/gkc-hero.jpg",
+    description:
+      "Instantly Consult the Best Doctors for Your Concern — Personalized Care. Proven Excellence. GKC Klinica is a complete healthcare platform where patients can find verified doctors, book instant video or in-clinic appointments, and schedule body and blood lab tests with home sample collection.",
+    highlights: [
+      "Instant Doctor Discovery & Video Consultation",
+      "Body Tests & Blood Lab Test Booking",
+      "Specialist Care Across 12+ Medical Verticals",
+      "Confirmed Appointments & Home Sample Collection",
+    ],
+    links: [
+      {
+        label: "Visit Website",
+        url: "https://www.gkcklinica.com/",
+        kind: "web",
+      },
+    ],
+    techStack: [TECH.nextjs, TECH.nodejs, TECH.postgres, TECH.typescript],
+    screenshots: [
+      {
+        label: "GKC Klinica Hero",
+        imgSrc: "/assets/images/portfolio/gkc-klinica/gkc-hero.jpg",
+      },
+      {
+        label: "Specialized Healthcare Services",
+        imgSrc: "/assets/images/portfolio/gkc-klinica/gkc-services.png",
+      },
+      {
+        label: "Consult GKC Specialists",
+        imgSrc: "/assets/images/portfolio/gkc-klinica/gkc-specialists.png",
+      },
+    ],
+  },
+
   oasisThemesWeb: {
     url: "/details/oasis-themes",
     pageTitle: "Oasis Themes",
@@ -50,6 +251,10 @@ export const PROJECT_DETAILS = {
       {
         label: "Oasis Themes Showcase",
         imgSrc: "/assets/images/portfolio/oasis-themes/oasis-themes-hero.jpg",
+      },
+      {
+        label: "Browse Themes Catalog",
+        imgSrc: "/assets/images/portfolio/oasis-themes/oasis-themes-browse.jpg",
       },
     ],
   },
@@ -84,6 +289,14 @@ export const PROJECT_DETAILS = {
       {
         label: "Yojak Workspace Hero",
         imgSrc: "/assets/images/portfolio/yojak/yojak-hero.jpg",
+      },
+      {
+        label: "Feature Comparison Matrix",
+        imgSrc: "/assets/images/portfolio/yojak/yojak-comparison.jpg",
+      },
+      {
+        label: "Head-to-Head Matchup",
+        imgSrc: "/assets/images/portfolio/yojak/yojak-matchup.jpg",
       },
     ],
   },
@@ -147,20 +360,24 @@ export const PROJECT_DETAILS = {
     techStack: [TECH.nextjs, TECH.nestjs, TECH.postgres, TECH.typescript],
     screenshots: [
       {
-        label: "Stage Hero Showcase",
+        label: "Red Stage Hero",
         imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-hero-stage.jpg",
+      },
+      {
+        label: "Fire Reel Hero",
+        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-hero-fire.jpg",
       },
       {
         label: "Sunset Reel Hero",
         imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-hero-sunset.jpg",
       },
       {
-        label: "Minimal Dark Title",
-        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-hero-dark.png",
+        label: "Portfolio Showcase",
+        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-portfolio-clean.jpg",
       },
       {
-        label: "Portfolio Showcase",
-        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-portfolio.png",
+        label: "Creative Space Intro",
+        imgSrc: "/assets/images/portfolio/uzerkhan/uzerkhan-welcome.png",
       },
     ],
   },
