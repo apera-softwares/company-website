@@ -85,33 +85,6 @@ export const projectsList = [
       "One-on-one voice call and messaging app connecting users with verified experts and empathetic listeners for private conversations.",
     tags: ["In Development", "1-on-1 Voice Call", "Expert Messaging"],
   },
-  // Remaining projects in original order
-  {
-    title: "Rojgar Manpower App (Android & iOS)",
-    image:
-      "/assets/images/portfolio/rojgar-manpower-app/simply-rojgar-manpower-app-web-page-english.png",
-    categoryLabel: "App Development",
-    category: "App",
-    url: "/details/rojgar-manpower-app",
-    client: "Simply Rojgar",
-    frameType: "app-showcase",
-    summary:
-      "Multilingual mobile job-search app connecting workers with verified employers through one-click applications and real-time job alerts.",
-    tags: ["Android & iOS", "Local Languages", "One-Click Apply"],
-  },
-  {
-    title: "Rojgar Manpower Hiring App (Android & iOS)",
-    image:
-      "/assets/images/portfolio/rojgar-manpower-hiring-app/simply-rojgar-manpower-hiring-web-page.png",
-    categoryLabel: "App Development",
-    category: "App",
-    url: "/details/rojgar-manpower-hiring-app",
-    client: "Simply Rojgar",
-    frameType: "app-showcase",
-    summary:
-      "Facility hiring app enabling businesses to post openings, filter verified applicants, and fill workforce roles in just a few clicks.",
-    tags: ["Employer App", "Smart Filtering", "Hiring Workflow"],
-  },
   {
     title: "Honeybee Harry",
     image: "/assets/images/portfolio/honeybee-harry/honeybee-hero.jpg",
@@ -137,6 +110,32 @@ export const projectsList = [
     summary:
       "Instantly consult the best doctors for your concern. Book doctor appointments, body tests, and lab blood tests with personalized care and proven excellence.",
     tags: ["Doctor Consultation", "Lab & Body Tests", "Healthcare Platform"],
+  },
+  {
+    title: "Rojgar Manpower App (Android & iOS)",
+    image:
+      "/assets/images/portfolio/rojgar-manpower-app/simply-rojgar-manpower-app-web-page-english.png",
+    categoryLabel: "App Development",
+    category: "App",
+    url: "/details/rojgar-manpower-app",
+    client: "Simply Rojgar",
+    frameType: "app-showcase",
+    summary:
+      "Multilingual mobile job-search app connecting workers with verified employers through one-click applications and real-time job alerts.",
+    tags: ["Android & iOS", "Local Languages", "One-Click Apply"],
+  },
+  {
+    title: "Rojgar Manpower Hiring App (Android & iOS)",
+    image:
+      "/assets/images/portfolio/rojgar-manpower-hiring-app/simply-rojgar-manpower-hiring-web-page.png",
+    categoryLabel: "App Development",
+    category: "App",
+    url: "/details/rojgar-manpower-hiring-app",
+    client: "Simply Rojgar",
+    frameType: "app-showcase",
+    summary:
+      "Facility hiring app enabling businesses to post openings, filter verified applicants, and fill workforce roles in just a few clicks.",
+    tags: ["Employer App", "Smart Filtering", "Hiring Workflow"],
   },
   {
     title: "Woogyy App (Android & iOS)",
