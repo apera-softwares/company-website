@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.31e9d5e4.css",
-    "main.js": "/static/js/main.f44b4808.js",
+    "main.css": "/static/css/main.71d54ad1.css",
+    "main.js": "/static/js/main.f462a3dd.js",
     "runtime~main.js": "/static/js/runtime~main.dff79345.js",
     "static/css/790.7ace7417.css": "/static/css/790.7ace7417.css",
     "static/js/790.4f96ee60.js": "/static/js/790.4f96ee60.js",
@@ -15,8 +15,8 @@
     "service-worker.js": "/service-worker.js",
     "static/media/slick.woff": "/static/media/slick.b7c9e1e4.woff",
     "static/media/javascript,__webpack_public_path__ = __webpack_base_uri__ = htmlWebpackPluginPublicPath;": "/static/media/javascript,__webpack_public_path__ = __webpack_base_uri__ = htmlWebpackPluginPublicPath;.aed5664e.bin",
-    "main.31e9d5e4.css.map": "/static/css/main.31e9d5e4.css.map",
-    "main.f44b4808.js.map": "/static/js/main.f44b4808.js.map",
+    "main.71d54ad1.css.map": "/static/css/main.71d54ad1.css.map",
+    "main.f462a3dd.js.map": "/static/js/main.f462a3dd.js.map",
     "runtime~main.dff79345.js.map": "/static/js/runtime~main.dff79345.js.map",
     "790.7ace7417.css.map": "/static/css/790.7ace7417.css.map",
     "790.4f96ee60.js.map": "/static/js/790.4f96ee60.js.map"
